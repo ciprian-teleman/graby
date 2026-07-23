@@ -1,0 +1,36 @@
+# Configurația colectorului de facturi. Rutina lunară citește acest fișier.
+
+contabila:
+  # De confirmat — dedus din corespondența lunară existentă. Modul "draft"
+  # înseamnă că nimic nu pleacă fără verificarea ta, deci o greșeală aici
+  # nu are consecințe.
+  email: mihaela.pantis@qualians.ro
+  nume: Mihaela
+
+trimitere:
+  # "draft"  = se creează un draft în Gmail, îl verifici și îl trimiți tu
+  # "direct" = emailul pleacă automat (necesită capabilitate de send în sesiune)
+  mod: draft
+  limba: ro
+
+program:
+  # Ziua din lună în care rulează colectarea (pentru luna precedentă).
+  # Schimbarea efectivă a programului se face în Routine (vezi README).
+  zi: 1
+
+furnizori:
+  - nume: OpenAI
+    expeditori: [openai.com, billing@openai.com]
+  - nume: Anthropic
+    expeditori: [anthropic.com, billing@anthropic.com]
+  - nume: Supabase
+    expeditori: [supabase.com, supabase.io]
+  - nume: DeepL
+    expeditori: [deepl.com]
+  # Mulți furnizori facturează prin procesatori — căutăm și după aceștia:
+  - nume: (procesatori de plăți)
+    expeditori: [stripe.com, paddle.com, invoice@paddle.com]
+
+# Căutare generică suplimentară, ca să prindă furnizori noi neconfigurați:
+cautare_generica:
+  subiecte: [invoice, receipt, "tax invoice", factura, "payment confirmation"]
